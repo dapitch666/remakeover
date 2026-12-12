@@ -1,4 +1,4 @@
-"""Tests for pages/rmfakecloud.py — the rmfakecloud re-pairing page.
+"""Tests for app_pages/rmfakecloud.py — the rmfakecloud re-pairing page.
 
 Covers: the not-enabled guard, the manual re-pair flow (install + code fetch),
 the standalone "get a new code" flow, device-switch state cleanup, and the
@@ -41,7 +41,7 @@ def _cfg(tmp_path, **overrides):
 
 
 def _goto_page(at):
-    return at.switch_page("pages/rmfakecloud.py").run()
+    return at.switch_page("app_pages/rmfakecloud.py").run()
 
 
 # ---------------------------------------------------------------------------
@@ -54,7 +54,7 @@ def test_page_stops_when_not_enabled_for_selected_device(tmp_path):
 
     Two devices: D2 has rmfakecloud enabled (so app.py registers the nav page and
     ``switch_page`` can reach it), but D1 — selected on load — does not, so
-    ``pages/rmfakecloud.py``'s own ``st.info`` + ``st.stop()`` guard fires.
+    ``app_pages/rmfakecloud.py``'s own ``st.info`` + ``st.stop()`` guard fires.
 
     A single disabled device is a different case: app.py never registers the nav
     page, and since Streamlit 1.63 (streamlit/streamlit#16611) ``switch_page`` to
@@ -234,10 +234,8 @@ def test_get_new_code_only_calls_fetch_not_install(tmp_path):
 def test_switching_device_clears_rmfc_state(tmp_path):
     """Selecting a different device clears the previous device's rmfakecloud page state.
 
-    AppTest.switch_page() re-executes only the target page's script, not app.py's
-    sidebar code (confirmed true even for an untouched existing page) — so the
-    device switch is simulated directly via `selected_name`, the same session-state
-    key the real sidebar selectbox would update, rather than the selectbox widget.
+    The switch goes through the sidebar selectbox's session-state key, "device":
+    app.py runs on every rerun and derives `selected_name` from it.
     """
     cfg_path = write_config(tmp_path, {"devices": {"D1": _device_cfg(), "D2": _device_cfg()}})
     with patch.dict(os.environ, make_env(tmp_path, cfg_path)):
@@ -247,7 +245,7 @@ def test_switching_device_clears_rmfc_state(tmp_path):
         at.session_state["rmfc_device"] = "D1"
         at.session_state["rmfc_code"] = "abcdefgh"
         at.session_state["rmfc_install_output"] = "some output"
-        at.session_state["selected_name"] = "D2"
+        at.session_state["device"] = "D2"
         at = _goto_page(at)
 
     assert not at.exception
@@ -284,7 +282,7 @@ def test_firmware_change_redirects_when_rmfakecloud_enabled(tmp_path):
         at.button(key="sidebar_test_ssh").click().run()
 
     assert not at.exception
-    mock_switch.assert_called_once_with("pages/rmfakecloud.py")
+    mock_switch.assert_called_once_with("app_pages/rmfakecloud.py")
 
 
 def test_firmware_change_redirect_lands_on_the_right_device_end_to_end(tmp_path):
@@ -294,7 +292,7 @@ def test_firmware_change_redirect_lands_on_the_right_device_end_to_end(tmp_path)
     then picks D2 (rmfakecloud-enabled) and runs the SSH test. Regression guard:
     with app.py gating the nav page on the *currently selected* device instead of
     "any device has it enabled", this redirect silently landed back on the
-    default "Images" page instead of pages/rmfakecloud.py.
+    default "Images" page instead of app_pages/rmfakecloud.py.
     """
     cfg_path = write_config(
         tmp_path,

@@ -63,6 +63,18 @@
       ],
       "groupName": "Docker base image",
       "automerge": false
+    },
+    {
+      "description": "Keep the Python version of CI and Docker in step",
+      "matchManagers": [
+        "github-actions",
+        "dockerfile"
+      ],
+      "matchDepNames": [
+        "python"
+      ],
+      "groupName": "Python runtime",
+      "automerge": false
     }
   ]
 }

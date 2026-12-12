@@ -1,4 +1,4 @@
-"""Tests for pages/images.py.
+"""Tests for app_pages/images.py.
 
 Covers: empty warning, image grid, rename mode, delete flow, import from device,
         error handling, upload section render, preferred-image actions, and
@@ -32,7 +32,7 @@ def test_images_page_warns_when_no_devices(tmp_path):
     with patch.dict(os.environ, make_env(tmp_path, empty_cfg(tmp_path))):
         at = AppTest.from_file(APP_PY)
         at.run()
-        at.switch_page("pages/images.py").run()
+        at.switch_page("app_pages/images.py").run()
 
     assert not at.exception
     assert any("No device" in w.value for w in at.warning)
@@ -100,7 +100,7 @@ class TestImagesPage:
         cfg_path = with_device(tmp_path, "D1")
         at = at_page(
             tmp_path,
-            "pages/images.py",
+            "app_pages/images.py",
             cfg_path,
             patches=[patch("src.images.list_device_images", return_value=[])],
         )
@@ -118,7 +118,7 @@ class TestImagesPage:
         ):
             at = AppTest.from_file(APP_PY)
             at.run()
-            at.switch_page("pages/images.py").run()
+            at.switch_page("app_pages/images.py").run()
         assert not at.exception
 
     def test_click_image_name_enters_rename_mode(self, tmp_path):
@@ -132,7 +132,7 @@ class TestImagesPage:
         ):
             at = AppTest.from_file(APP_PY)
             at.run()
-            at.switch_page("pages/images.py").run()
+            at.switch_page("app_pages/images.py").run()
             name_btn = next((b for b in at.button if "MyImage" in b.label), None)
             assert name_btn is not None, "Image name button not found"
             name_btn.click().run()
@@ -152,7 +152,7 @@ class TestImagesPage:
             at.run()
             at.session_state["img_device"] = "D1"
             at.session_state["img_renaming"] = "pic.png"
-            at.switch_page("pages/images.py").run()
+            at.switch_page("app_pages/images.py").run()
         assert not at.exception
         assert any(":material/check:" in b.label for b in at.button)
 
@@ -169,7 +169,7 @@ class TestImagesPage:
             at.run()
             at.session_state["img_device"] = "D1"
             at.session_state["img_pending_delete"] = "image2.png"
-            at.switch_page("pages/images.py").run()
+            at.switch_page("app_pages/images.py").run()
         assert not at.exception
 
     def test_delete_confirmed_removes_image(self, tmp_path):
@@ -191,7 +191,7 @@ class TestImagesPage:
             at.session_state["img_device"] = "D1"
             at.session_state["img_pending_delete"] = "image2.png"
             at.session_state["confirm_del_img"] = True
-            at.switch_page("pages/images.py").run()
+            at.switch_page("app_pages/images.py").run()
         assert not at.exception
         assert "image2.png" in deleted
 
@@ -210,7 +210,7 @@ class TestImagesPage:
             at.session_state["img_device"] = "D1"
             at.session_state["img_pending_delete"] = "image2.png"
             at.session_state["confirm_del_img"] = True
-            at.switch_page("pages/images.py").run()
+            at.switch_page("app_pages/images.py").run()
         assert not at.exception
         assert any("image2.png" in t.value for t in at.toast)
 
@@ -228,7 +228,7 @@ class TestImagesPage:
             at.session_state["img_device"] = "D1"
             at.session_state["img_pending_delete"] = "keep.png"
             at.session_state["confirm_del_img"] = False
-            at.switch_page("pages/images.py").run()
+            at.switch_page("app_pages/images.py").run()
         assert not at.exception
         assert "img_pending_delete" not in at.session_state
 
@@ -249,7 +249,7 @@ class TestImagesPage:
         ):
             at = AppTest.from_file(APP_PY)
             at.run()
-            at.switch_page("pages/images.py").run()
+            at.switch_page("app_pages/images.py").run()
             import_btn = next((b for b in at.button if "Import from device" in b.label), None)
             assert import_btn is not None
             import_btn.click().run()
@@ -267,7 +267,7 @@ class TestImagesPage:
         ):
             at = AppTest.from_file(APP_PY)
             at.run()
-            at.switch_page("pages/images.py").run()
+            at.switch_page("app_pages/images.py").run()
             import_btn = next((b for b in at.button if "Import from device" in b.label), None)
             assert import_btn is not None
             import_btn.click().run()
@@ -284,7 +284,7 @@ class TestImagesPage:
         ):
             at = AppTest.from_file(APP_PY)
             at.run()
-            at.switch_page("pages/images.py").run()
+            at.switch_page("app_pages/images.py").run()
         assert not at.exception
         assert any("Add" in s.value for s in at.subheader)
 
@@ -301,7 +301,7 @@ class TestImagesPage:
             at.run()
             at.session_state["img_device"] = "D1"
             at.session_state["img_pending_rename"] = ("old.png", "new.png")
-            at.switch_page("pages/images.py").run()
+            at.switch_page("app_pages/images.py").run()
         assert not at.exception
 
     def test_rename_conflict_confirmed_renames_file(self, tmp_path):
@@ -323,7 +323,7 @@ class TestImagesPage:
             at.session_state["img_device"] = "D1"
             at.session_state["img_pending_rename"] = ("old.png", "new.png")
             at.session_state["confirm_rename_img"] = True
-            at.switch_page("pages/images.py").run()
+            at.switch_page("app_pages/images.py").run()
         assert not at.exception
         assert ("old.png", "new.png") in renamed
         assert "img_pending_rename" not in at.session_state
@@ -348,7 +348,7 @@ class TestImagesPage:
             at.session_state["img_device"] = "D1"
             at.session_state["img_pending_rename"] = ("old.png", "new.png")
             at.session_state["confirm_rename_img"] = False
-            at.switch_page("pages/images.py").run()
+            at.switch_page("app_pages/images.py").run()
         assert not at.exception
         assert not renamed
         assert "img_pending_rename" not in at.session_state
@@ -366,7 +366,7 @@ class TestSleepScreenGating:
         cfg_path = with_device(tmp_path, "D1", sleep_screen_enabled=False)
         at = at_page(
             tmp_path,
-            "pages/images.py",
+            "app_pages/images.py",
             cfg_path,
             patches=[patch("src.images.list_device_images", return_value=[])],
         )
@@ -380,7 +380,7 @@ class TestSleepScreenGating:
         cfg_path = with_device(tmp_path, "D1", sleep_screen_enabled=False)
         at = at_page(
             tmp_path,
-            "pages/images.py",
+            "app_pages/images.py",
             cfg_path,
             patches=[patch("src.images.list_device_images", return_value=[])],
         )
@@ -394,7 +394,7 @@ class TestSleepScreenGating:
         cfg_path = with_device(tmp_path, "D1", sleep_screen_enabled=True)
         at = at_page(
             tmp_path,
-            "pages/images.py",
+            "app_pages/images.py",
             cfg_path,
             patches=[patch("src.images.list_device_images", return_value=[])],
         )
@@ -415,7 +415,7 @@ class TestSleepScreenGating:
         ):
             at = AppTest.from_file(APP_PY)
             at.run()
-            at.switch_page("pages/images.py").run()
+            at.switch_page("app_pages/images.py").run()
             sc = next((s for s in at.button_group if s.label == "Actions"), None)
             assert sc is not None
             sc.set_value(0).run()
@@ -436,7 +436,7 @@ class TestSleepScreenGating:
             at.run()
             at.session_state["img_pending_rollback_D1"] = True
             at.session_state["confirm_rollback_D1"] = True
-            at.switch_page("pages/images.py").run()
+            at.switch_page("app_pages/images.py").run()
         assert not at.exception
         saved = json.loads((tmp_path / "config.json").read_text())
         assert saved["devices"]["D1"]["sleep_screen_enabled"] is False
@@ -464,7 +464,7 @@ class TestImageSegmentedActions:
                 stack.enter_context(p)
             at = AppTest.from_file(APP_PY)
             at.run()
-            at.switch_page("pages/images.py").run()
+            at.switch_page("app_pages/images.py").run()
             at.segmented_control(key=f"action_{img_name}").set_value(action_value).run()
         return at
 
@@ -515,7 +515,7 @@ class TestGridLayout:
         cfg_path = with_device(tmp_path, "D1")
         at = at_page(
             tmp_path,
-            "pages/images.py",
+            "app_pages/images.py",
             cfg_path,
             patches=[
                 patch("src.images.list_device_images", return_value=images),
@@ -544,7 +544,7 @@ class TestRollbackPaths:
         ):
             at = AppTest.from_file(APP_PY)
             at.run()
-            at.switch_page("pages/images.py").run()
+            at.switch_page("app_pages/images.py").run()
             btn = next((b for b in at.button if "Restore default" in b.label), None)
             assert btn is not None
             btn.click().run()
@@ -568,7 +568,7 @@ class TestRollbackPaths:
             at.run()
             at.session_state["img_pending_rollback_D1"] = True
             at.session_state["confirm_rollback_D1"] = False
-            at.switch_page("pages/images.py").run()
+            at.switch_page("app_pages/images.py").run()
         assert not at.exception
         assert not rolled_back
         assert "img_pending_rollback_D1" not in at.session_state
@@ -586,7 +586,7 @@ class TestRollbackPaths:
             at.run()
             at.session_state["img_pending_rollback_D1"] = True
             at.session_state["confirm_rollback_D1"] = True
-            at.switch_page("pages/images.py").run()
+            at.switch_page("app_pages/images.py").run()
         assert not at.exception
         saved = json.loads((tmp_path / "config.json").read_text())
         assert saved["devices"]["D1"]["sleep_screen_enabled"] is True
@@ -618,7 +618,7 @@ class TestUploadConfirmation:
         ):
             at = AppTest.from_file(APP_PY)
             at.run()
-            at.switch_page("pages/images.py").run()
+            at.switch_page("app_pages/images.py").run()
             at.file_uploader[0].set_value(("upload.png", PNG_BYTES, "image/png")).run()
         assert not at.exception
         assert "upload.png" in saved
@@ -640,7 +640,7 @@ class TestUploadConfirmation:
         ):
             at = AppTest.from_file(APP_PY)
             at.run()
-            at.switch_page("pages/images.py").run()
+            at.switch_page("app_pages/images.py").run()
             at.file_uploader[0].set_value(("upload.png", PNG_BYTES, "image/png")).run()
             at.session_state["img_send_confirm_D1"] = True
             at.run()
@@ -664,7 +664,7 @@ class TestUploadConfirmation:
         ):
             at = AppTest.from_file(APP_PY)
             at.run()
-            at.switch_page("pages/images.py").run()
+            at.switch_page("app_pages/images.py").run()
             at.file_uploader[0].set_value(("upload.png", PNG_BYTES, "image/png")).run()
             at.session_state["img_send_confirm_D1"] = False
             at.run()
@@ -697,7 +697,7 @@ class TestInlineRename:
             at.run()
             at.session_state["img_device"] = "D1"
             at.session_state["img_renaming"] = "pic.png"
-            at.switch_page("pages/images.py").run()
+            at.switch_page("app_pages/images.py").run()
             # Queue a new name in the text input, then submit the form
             at.text_input[0].set_value("new_pic")
             submit = next((b for b in at.button if ":material/check:" in b.label), None)
@@ -724,7 +724,7 @@ class TestInlineRename:
             at.run()
             at.session_state["img_device"] = "D1"
             at.session_state["img_renaming"] = "pic.png"
-            at.switch_page("pages/images.py").run()
+            at.switch_page("app_pages/images.py").run()
             at.text_input[0].set_value("pic.png")
             submit = next((b for b in at.button if ":material/check:" in b.label), None)
             assert submit is not None
@@ -755,7 +755,7 @@ class TestInlineRename:
             at.run()
             at.session_state["img_device"] = "D1"
             at.session_state["img_renaming"] = "pic.png"
-            at.switch_page("pages/images.py").run()
+            at.switch_page("app_pages/images.py").run()
             # "other" normalizes to "other.png", which already exists
             at.text_input[0].set_value("other")
             submit = next((b for b in at.button if ":material/check:" in b.label), None)
@@ -785,7 +785,7 @@ def test_img_state_resets_on_device_change(tmp_path):
         at.session_state["img_renaming"] = "foo.png"
         at.session_state["img_pending_delete"] = "bar.png"
         at.session_state["img_pending_rename"] = ("bar.png", "baz.png")
-        at.switch_page("pages/images.py").run()
+        at.switch_page("app_pages/images.py").run()
     assert not at.exception
     assert "img_renaming" not in at.session_state
     assert "img_pending_delete" not in at.session_state
