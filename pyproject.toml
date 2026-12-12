@@ -1,6 +1,6 @@
 [tool.pytest.ini_options]
 pythonpath = ["."]
-addopts = "--cov=src --cov=pages --cov=app --cov-report=term-missing --cov-fail-under=80"
+addopts = "--cov=src --cov=app_pages --cov=app --cov-report=term-missing --cov-fail-under=80"
 
 [tool.ruff]
 line-length = 100
@@ -20,14 +20,14 @@ ignore = [
 ]
 
 [tool.ruff.lint.isort]
-known-first-party = ["src", "pages"]
+known-first-party = ["src", "app_pages"]
 
 [tool.mypy]
 python_version = "3.11"
 warn_unused_ignores = true
 
 [tool.vulture]
-paths = ["app.py", "pages", "src"]
+paths = ["app.py", "app_pages", "src"]
 
 [tool.babel]
 [[tool.babel.mappings]]

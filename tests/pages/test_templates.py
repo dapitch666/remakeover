@@ -1,4 +1,4 @@
-"""Tests for pages/templates.py — template library + editor.
+"""Tests for app_pages/templates.py — template library + editor.
 
 Structure:
   TestTemplatesPageInit       – manifest init, empty-config warning
@@ -126,7 +126,7 @@ def _at_templates(
                 at.session_state["tpl_device"] = device
             for k, v in session_state.items():
                 at.session_state[k] = v
-        at.switch_page("pages/templates.py").run()
+        at.switch_page("app_pages/templates.py").run()
     return at
 
 
@@ -187,7 +187,7 @@ def test_templates_page_warns_when_no_devices(tmp_path):
     with patch.dict(os.environ, make_env(tmp_path, empty_cfg(tmp_path))):
         at = AppTest.from_file(APP_PY)
         at.run()
-        at.switch_page("pages/templates.py").run()
+        at.switch_page("app_pages/templates.py").run()
     assert not at.exception
     assert any("No device" in w.value for w in at.warning)
 
@@ -229,7 +229,7 @@ class TestTemplatesPageInit:
         ):
             at = AppTest.from_file(APP_PY)
             at.run()
-            at.switch_page("pages/templates.py").run()
+            at.switch_page("app_pages/templates.py").run()
             btn = next((b for b in at.button if "Initialize templates" in b.label), None)
             assert btn is not None
             btn.click().run()
@@ -248,7 +248,7 @@ class TestTemplatesPageInit:
         ):
             at = AppTest.from_file(APP_PY)
             at.run()
-            at.switch_page("pages/templates.py").run()
+            at.switch_page("app_pages/templates.py").run()
             btn = next((b for b in at.button if "Initialize templates" in b.label), None)
             assert btn is not None
             btn.click().run()
@@ -327,7 +327,7 @@ class TestTemplatesSync:
         ):
             at = AppTest.from_file(APP_PY)
             at.run()
-            at.switch_page("pages/templates.py").run()
+            at.switch_page("app_pages/templates.py").run()
             btn = next((b for b in at.button if b.label == "Sync now"), None)
             assert btn is not None
             btn.click().run()
@@ -361,7 +361,7 @@ class TestTemplatesSync:
         ):
             at = AppTest.from_file(APP_PY)
             at.run()
-            at.switch_page("pages/templates.py").run()
+            at.switch_page("app_pages/templates.py").run()
             btn = next((b for b in at.button if "Reset" in b.label), None)
             assert btn is not None
             btn.click().run()
@@ -389,7 +389,7 @@ class TestTemplatesSync:
         ):
             at = AppTest.from_file(APP_PY)
             at.run()
-            at.switch_page("pages/templates.py").run()
+            at.switch_page("app_pages/templates.py").run()
             btn = next((b for b in at.button if b.label == "Sync now"), None)
             assert btn is not None
             btn.click().run()
@@ -418,7 +418,7 @@ class TestTemplatesSync:
         ):
             at = AppTest.from_file(APP_PY)
             at.run()
-            at.switch_page("pages/templates.py").run()
+            at.switch_page("app_pages/templates.py").run()
             btn = next((b for b in at.button if "Check sync" in b.label), None)
             assert btn is not None
             btn.click().run()
@@ -438,7 +438,7 @@ class TestTemplatesSync:
         ):
             at = AppTest.from_file(APP_PY)
             at.run()
-            at.switch_page("pages/templates.py").run()
+            at.switch_page("app_pages/templates.py").run()
             btn = next((b for b in at.button if "Check sync" in b.label), None)
             assert btn is not None
             btn.click().run()
@@ -516,7 +516,7 @@ class TestSyncStatusPills:
             at.run()
             at.session_state["tpl_device"] = "D1"
             at.session_state["tpl_sync_check_result_D1"] = sync_result
-            at.switch_page("pages/templates.py").run()
+            at.switch_page("app_pages/templates.py").run()
         assert not at.exception
         assert any(p.key == "tpl_pills_added" for p in at.pills)
 
@@ -536,7 +536,7 @@ class TestSyncStatusPills:
             at.run()
             at.session_state["tpl_device"] = "D1"
             at.session_state["tpl_sync_check_result_D1"] = sync_result
-            at.switch_page("pages/templates.py").run()
+            at.switch_page("app_pages/templates.py").run()
             pills = next((p for p in at.pills if p.key == "tpl_pills_added"), None)
             assert pills is not None
             pills.set_value("+2").run()
@@ -560,7 +560,7 @@ class TestSyncStatusPills:
             at.session_state["tpl_device"] = "D1"
             at.session_state["tpl_pill_expanded_rows"] = {"added"}
             at.session_state["tpl_sync_check_result_D1"] = sync_result
-            at.switch_page("pages/templates.py").run()
+            at.switch_page("app_pages/templates.py").run()
             pills = next((p for p in at.pills if p.key == "tpl_pills_added"), None)
             assert pills is not None
             pills.set_value("−").run()
@@ -582,7 +582,7 @@ class TestSyncStatusPills:
             at.run()
             at.session_state["tpl_device"] = "D1"
             at.session_state["tpl_sync_check_result_D1"] = sync_result
-            at.switch_page("pages/templates.py").run()
+            at.switch_page("app_pages/templates.py").run()
             pills = next((p for p in at.pills if p.key == "tpl_pills_added"), None)
             assert pills is not None
             pills.set_value(uid).run()
@@ -604,7 +604,7 @@ class TestSyncStatusPills:
             at.run()
             at.session_state["tpl_device"] = "D1"
             at.session_state["tpl_sync_check_result_D1"] = sync_result
-            at.switch_page("pages/templates.py").run()
+            at.switch_page("app_pages/templates.py").run()
             pills = next((p for p in at.pills if p.key == "tpl_pills_remote_only"), None)
             assert pills is not None
             pills.set_value(uid).run()
@@ -666,7 +666,7 @@ class TestTemplateList:
             at.run()
             # Pre-set device tracking so no reset happens
             at.session_state["tpl_device"] = "D1"
-            at.switch_page("pages/templates.py").run()
+            at.switch_page("app_pages/templates.py").run()
             list_btn = next(
                 (b for b in at.button if b.key and b.key.startswith("tpl_list_btn_")), None
             )
@@ -755,7 +755,7 @@ class TestTemplateList:
             # Simulate a stale device tracking value (e.g. previously D2 was selected)
             at.session_state["tpl_device"] = "STALE_DEVICE"
             at.session_state["tpl_selected_uuid"] = "11111111-1111-4111-8111-111111111111"
-            at.switch_page("pages/templates.py").run()
+            at.switch_page("app_pages/templates.py").run()
         assert not at.exception
         assert at.session_state["tpl_selected_uuid"] is None
 
@@ -771,7 +771,7 @@ class TestTemplateList:
             at.session_state["tpl_filter_text"] = "zzznomatch"
             at.session_state["tpl_filter_orientation"] = "landscape"
             at.session_state["tpl_pill_expanded_rows"] = {"added"}
-            at.switch_page("pages/templates.py").run()
+            at.switch_page("app_pages/templates.py").run()
         assert not at.exception
         assert at.session_state.tpl_filter_text == ""
         assert at.session_state.tpl_filter_orientation == ""
@@ -868,7 +868,7 @@ class TestEditorPanelNew:
         with patch.dict(os.environ, env):
             at = AppTest.from_file(APP_PY)
             at.run()
-            at.switch_page("pages/templates.py").run()
+            at.switch_page("app_pages/templates.py").run()
             new_btn = next((b for b in at.button if b.label == "New"), None)
             assert new_btn is not None
             new_btn.click().run()
@@ -994,7 +994,7 @@ class TestEditorPanelNew:
             at.run()
             at.session_state["tpl_device"] = "D1"
             at.session_state["tpl_selected_uuid"] = "__new__"
-            at.switch_page("pages/templates.py").run()
+            at.switch_page("app_pages/templates.py").run()
             area = _json_area(at)
             assert area is not None
             area.set_value(_INVALID_JSON).run()
@@ -1012,7 +1012,7 @@ class TestEditorPanelNew:
             at.session_state["tpl_device"] = "D1"
             at.session_state["tpl_selected_uuid"] = "__new__"
             at.session_state["tpl_meta_name"] = "test"
-            at.switch_page("pages/templates.py").run()
+            at.switch_page("app_pages/templates.py").run()
             area = _json_area(at)
             assert area is not None
             area.set_value(_INVALID_JSON).run()
@@ -1109,7 +1109,7 @@ class TestEditorPanelNew:
             at.run()
             at.session_state["tpl_device"] = "D1"
             at.session_state["tpl_selected_uuid"] = "__new__"
-            at.switch_page("pages/templates.py").run()
+            at.switch_page("app_pages/templates.py").run()
             area = _svg_area(at)
             assert area is not None
             area.set_value(_SVG_150x200).run()
@@ -1129,7 +1129,7 @@ class TestEditorPanelNew:
             at.run()
             at.session_state["tpl_device"] = "D1"
             at.session_state["tpl_selected_uuid"] = "__new__"
-            at.switch_page("pages/templates.py").run()
+            at.switch_page("app_pages/templates.py").run()
             original_b64 = at.session_state["tpl_meta_icon_data"]
             area = _svg_area(at)
             assert area is not None
@@ -1148,7 +1148,7 @@ class TestEditorPanelNew:
             at.session_state["tpl_device"] = "D1"
             at.session_state["tpl_selected_uuid"] = "__new__"
             at.session_state["tpl_meta_orientation"] = "landscape"
-            at.switch_page("pages/templates.py").run()
+            at.switch_page("app_pages/templates.py").run()
             area = _svg_area(at)
             assert area is not None
             area.set_value(_SVG_200x150).run()
@@ -1259,7 +1259,7 @@ class TestEditorPanelExisting:
             at.session_state["tpl_device"] = "D1"
             at.session_state["tpl_selected_uuid"] = template_uuid
             at.session_state["tpl_editor_textarea"] = _FULL_JSON
-            at.switch_page("pages/templates.py").run()
+            at.switch_page("app_pages/templates.py").run()
 
             dup_btn = next((b for b in at.button if b.label == "Duplicate"), None)
             assert dup_btn is not None
@@ -1312,7 +1312,7 @@ class TestEditorPanelExisting:
             at.session_state["tpl_device"] = "D1"
             at.session_state["tpl_selected_uuid"] = template_uuid
             at.session_state["tpl_editor_textarea"] = _FULL_JSON
-            at.switch_page("pages/templates.py").run()
+            at.switch_page("app_pages/templates.py").run()
             del_btn = next((b for b in at.button if b.label == "Delete"), None)
             assert del_btn is not None
             del_btn.click().run()
@@ -1331,7 +1331,7 @@ class TestEditorPanelExisting:
             at.session_state["tpl_device"] = "D1"
             at.session_state["tpl_selected_uuid"] = template_uuid
             at.session_state["tpl_editor_textarea"] = _FULL_JSON
-            at.switch_page("pages/templates.py").run()
+            at.switch_page("app_pages/templates.py").run()
             reload_btn = next((b for b in at.button if b.label == "Replace file"), None)
             assert reload_btn is not None
             reload_btn.click().run()
@@ -1360,7 +1360,7 @@ class TestEditorSave:
             at.session_state["tpl_meta_name"] = "save-test"
             at.session_state["tpl_meta_categories"] = ["Perso"]
             at.session_state["tpl_editor_textarea"] = _BODY_JSON
-            at.switch_page("pages/templates.py").run()
+            at.switch_page("app_pages/templates.py").run()
             save = _save_btn(at)
             assert save is not None
             assert not save.disabled
@@ -1402,7 +1402,7 @@ class TestEditorSave:
             at.session_state["tpl_meta_name"] = "author-test"
             at.session_state["tpl_meta_author"] = ""
             at.session_state["tpl_editor_textarea"] = _BODY_JSON
-            at.switch_page("pages/templates.py").run()
+            at.switch_page("app_pages/templates.py").run()
             save = _save_btn(at)
             assert save is not None
             save.click().run()
@@ -1431,7 +1431,7 @@ class TestEditorSave:
             at.session_state["tpl_meta_categories"] = ["Lines", "Custom category"]
             at.session_state["tpl_meta_labels"] = ["alpha", "Custom label"]
             at.session_state["tpl_editor_textarea"] = _BODY_JSON
-            at.switch_page("pages/templates.py").run()
+            at.switch_page("app_pages/templates.py").run()
             save = _save_btn(at)
             assert save is not None
             save.click().run()
@@ -1455,7 +1455,7 @@ class TestEditorSave:
             at.session_state["tpl_selected_uuid"] = "__new__"
             at.session_state["tpl_meta_name"] = "persist-name"
             at.session_state["tpl_editor_textarea"] = _BODY_JSON
-            at.switch_page("pages/templates.py").run()
+            at.switch_page("app_pages/templates.py").run()
             save = _save_btn(at)
             assert save is not None
             save.click().run()
@@ -1493,7 +1493,7 @@ class TestEditorSave:
             at.session_state["tpl_selected_uuid"] = template_uuid
             at.session_state["tpl_meta_name"] = "Blank"
             at.session_state["tpl_editor_textarea"] = _BODY_JSON
-            at.switch_page("pages/templates.py").run()
+            at.switch_page("app_pages/templates.py").run()
             save = _save_btn(at)
             assert save is not None
             save.click().run()
@@ -1536,7 +1536,7 @@ class TestEditorExport:
             at.session_state["tpl_selected_uuid"] = "__new__"
             at.session_state["tpl_meta_name"] = "export-test"
             at.session_state["tpl_editor_textarea"] = _BODY_JSON
-            at.switch_page("pages/templates.py").run()
+            at.switch_page("app_pages/templates.py").run()
             export = _export_btn(at)
             assert export is not None
             assert not export.disabled
@@ -1593,7 +1593,7 @@ class TestNewButtonFlow:
         with patch.dict(os.environ, env):
             at = AppTest.from_file(APP_PY)
             at.run()
-            at.switch_page("pages/templates.py").run()
+            at.switch_page("app_pages/templates.py").run()
             new_btn = next((b for b in at.button if b.label == "New"), None)
             assert new_btn is not None
             new_btn.click().run()
@@ -1609,7 +1609,7 @@ class TestNewButtonFlow:
         with patch.dict(os.environ, env):
             at = AppTest.from_file(APP_PY)
             at.run()
-            at.switch_page("pages/templates.py").run()
+            at.switch_page("app_pages/templates.py").run()
             next(b for b in at.button if b.label == "New").click().run()
         assert not at.exception
         assert _json_area(at) is not None
@@ -1637,7 +1637,7 @@ class TestImportDialog:
         with patch.dict(os.environ, env):
             at = AppTest.from_file(APP_PY)
             at.run()
-            at.switch_page("pages/templates.py").run()
+            at.switch_page("app_pages/templates.py").run()
             next(b for b in at.button if b.label == "Import").click().run()
         assert not at.exception
         fu = next((f for f in at.file_uploader if ".template" in (f.allowed_type or [])), None)
@@ -1652,7 +1652,7 @@ class TestImportDialog:
         with patch.dict(os.environ, env):
             at = AppTest.from_file(APP_PY)
             at.run()
-            at.switch_page("pages/templates.py").run()
+            at.switch_page("app_pages/templates.py").run()
             next(b for b in at.button if b.label == "Import").click().run()
         assert not at.exception
         save = next((b for b in at.button if b.key and b.key.startswith("ui_tpl_save_")), None)
@@ -1677,7 +1677,7 @@ class TestReplaceFileDialog:
             at.session_state["tpl_device"] = "D1"
             at.session_state["tpl_selected_uuid"] = template_uuid
             at.session_state["tpl_editor_textarea"] = _FULL_JSON
-            at.switch_page("pages/templates.py").run()
+            at.switch_page("app_pages/templates.py").run()
             next(b for b in at.button if b.label == "Replace file").click().run()
         assert not at.exception
         fu = next(
@@ -1697,7 +1697,7 @@ class TestReplaceFileDialog:
             at.session_state["tpl_device"] = "D1"
             at.session_state["tpl_selected_uuid"] = template_uuid
             at.session_state["tpl_editor_textarea"] = _FULL_JSON
-            at.switch_page("pages/templates.py").run()
+            at.switch_page("app_pages/templates.py").run()
             next(b for b in at.button if b.label == "Replace file").click().run()
         assert not at.exception
         save = next((b for b in at.button if b.key and b.key.startswith("tpl_reload_save_")), None)
@@ -1721,7 +1721,7 @@ class TestSvgUploader:
             at.run()
             at.session_state["tpl_device"] = "D1"
             at.session_state["tpl_selected_uuid"] = "__new__"
-            at.switch_page("pages/templates.py").run()
+            at.switch_page("app_pages/templates.py").run()
             fu = next(
                 (
                     f
@@ -1748,7 +1748,7 @@ class TestSvgUploader:
             at.run()
             at.session_state["tpl_device"] = "D1"
             at.session_state["tpl_selected_uuid"] = "__new__"
-            at.switch_page("pages/templates.py").run()
+            at.switch_page("app_pages/templates.py").run()
             original_b64 = at.session_state["tpl_meta_icon_data"]
             fu = next(
                 f for f in at.file_uploader if f.key and f.key.startswith("tpl_meta_icon_upload_")
@@ -1773,7 +1773,7 @@ class TestSvgUploader:
             at.session_state["tpl_device"] = "D1"
             at.session_state["tpl_selected_uuid"] = template_uuid
             at.session_state["tpl_editor_textarea"] = _FULL_JSON
-            at.switch_page("pages/templates.py").run()
+            at.switch_page("app_pages/templates.py").run()
             # After the first render, the meta-split has extracted name/orientation into
             # their dedicated meta fields; tpl_editor_textarea now holds the body only.
             body_before = at.session_state["tpl_editor_textarea"]
@@ -1794,7 +1794,7 @@ class TestSvgUploader:
             at.run()
             at.session_state["tpl_device"] = "D1"
             at.session_state["tpl_selected_uuid"] = "__new__"
-            at.switch_page("pages/templates.py").run()
+            at.switch_page("app_pages/templates.py").run()
             original_b64 = at.session_state["tpl_meta_icon_data"]
             fu = next(
                 f for f in at.file_uploader if f.key and f.key.startswith("tpl_meta_icon_upload_")
@@ -1873,6 +1873,6 @@ class TestPagination:
             at.run()
             at.session_state["tpl_device"] = "STALE_DEVICE"
             at.session_state["tpl_page"] = 3
-            at.switch_page("pages/templates.py").run()
+            at.switch_page("app_pages/templates.py").run()
         assert not at.exception
         assert "tpl_page" not in at.session_state

@@ -12,7 +12,7 @@ COPY app.py .
 COPY assets ./assets
 COPY docs ./docs
 COPY locales ./locales
-COPY pages ./pages
+COPY app_pages ./app_pages
 COPY src ./src
 COPY VERSION .
 

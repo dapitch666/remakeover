@@ -21,11 +21,11 @@ msgstr ""
 msgid "Sleep Screen"
 msgstr ""
 
-#: app.py:178 pages/templates.py:44
+#: app.py:178 app_pages/templates.py:44
 msgid "Templates"
 msgstr ""
 
-#: app.py:190 pages/rmfakecloud.py:23
+#: app.py:190 app_pages/rmfakecloud.py:23
 msgid "rmfakecloud"
 msgstr ""
 
@@ -33,108 +33,108 @@ msgstr ""
 msgid "Logs"
 msgstr ""
 
-#: pages/images.py:47 pages/images.py:110
+#: app_pages/images.py:47 app_pages/images.py:110
 #, python-brace-format
 msgid "Image renamed from '{o}' to {n}"
 msgstr ""
 
-#: pages/images.py:54 pages/images.py:117
+#: app_pages/images.py:54 app_pages/images.py:117
 #, python-brace-format
 msgid "Error renaming image '{o}'"
 msgstr ""
 
-#: pages/images.py:62
+#: app_pages/images.py:62
 msgid "Rename image"
 msgstr ""
 
-#: pages/images.py:85
+#: app_pages/images.py:85
 msgid "Click to rename"
 msgstr ""
 
-#: pages/images.py:99
+#: app_pages/images.py:99
 msgid "Confirm replacement"
 msgstr ""
 
-#: pages/images.py:100
+#: app_pages/images.py:100
 #, python-brace-format
 msgid "'{new}' already exists. Replace this file?"
 msgstr ""
 
-#: pages/images.py:128 src/config_ui.py:364
+#: app_pages/images.py:128 src/config_ui.py:364
 msgid "Confirm deletion"
 msgstr ""
 
-#: pages/images.py:129
+#: app_pages/images.py:129
 #, python-brace-format
 msgid "Confirm deletion of {name}?"
 msgstr ""
 
-#: pages/images.py:138
+#: app_pages/images.py:138
 #, python-brace-format
 msgid "{img_name} deleted"
 msgstr ""
 
-#: pages/images.py:144
+#: app_pages/images.py:144
 #, python-brace-format
 msgid "Error deleting {img_name}"
 msgstr ""
 
-#: pages/images.py:170 pages/images.py:253
+#: app_pages/images.py:170 app_pages/images.py:253
 #, python-brace-format
 msgid "{name} sent to {device}"
 msgstr ""
 
-#: pages/images.py:176
+#: app_pages/images.py:176
 #, python-brace-format
 msgid "Error sending {name}"
 msgstr ""
 
-#: pages/images.py:201
+#: app_pages/images.py:201
 msgid "Add an image"
 msgstr ""
 
-#: pages/images.py:207
+#: app_pages/images.py:207
 #, python-brace-format
 msgid "Drag an image here (will be converted to PNG {w}x{h})"
 msgstr ""
 
-#: pages/images.py:222
+#: app_pages/images.py:222
 #, python-brace-format
 msgid "Image saved: {filename}"
 msgstr ""
 
-#: pages/images.py:228
+#: app_pages/images.py:228
 msgid "Send to device?"
 msgstr ""
 
-#: pages/images.py:229
+#: app_pages/images.py:229
 #, python-brace-format
 msgid ""
 "Image saved locally.\n"
 "Do you also want to send it to **{device}**?"
 msgstr ""
 
-#: pages/images.py:233
+#: app_pages/images.py:233
 msgid "No"
 msgstr ""
 
-#: pages/images.py:234
+#: app_pages/images.py:234
 msgid "Yes"
 msgstr ""
 
-#: pages/images.py:235
+#: app_pages/images.py:235
 msgid "You can still send it later from the image actions."
 msgstr ""
 
-#: pages/images.py:258
+#: app_pages/images.py:258
 msgid "Error sending image."
 msgstr ""
 
-#: pages/images.py:281
+#: app_pages/images.py:281
 msgid "Images"
 msgstr ""
 
-#: pages/images.py:300
+#: app_pages/images.py:300
 msgid ""
 "Below you will find all images saved for this device.  \n"
 "Click the **name** of an image to rename it.  \n"
@@ -147,126 +147,126 @@ msgid ""
 "one and go back to the factory default."
 msgstr ""
 
-#: pages/images.py:321
+#: app_pages/images.py:321
 msgid ""
 "No images saved for this device. Import the sleep screen currently "
 "installed on the device or add one from your computer below."
 msgstr ""
 
-#: pages/images.py:329
+#: app_pages/images.py:329
 msgid "Get current image"
 msgstr ""
 
-#: pages/images.py:342
+#: app_pages/images.py:342
 #, python-brace-format
 msgid "Image saved: {name}"
 msgstr ""
 
-#: pages/images.py:347
+#: app_pages/images.py:347
 msgid "Import from device"
 msgstr ""
 
-#: pages/images.py:352 pages/images.py:413
+#: app_pages/images.py:352 app_pages/images.py:413
 msgid "No custom sleep screen is configured on this device"
 msgstr ""
 
-#: pages/images.py:354
+#: app_pages/images.py:354
 msgid "Download the current suspended image from the device"
 msgstr ""
 
-#: pages/images.py:361
+#: app_pages/images.py:361
 #, python-brace-format
 msgid "Error: {err}"
 msgstr ""
 
-#: pages/images.py:364 pages/images.py:408
+#: app_pages/images.py:364 app_pages/images.py:408
 msgid "Restore default"
 msgstr ""
 
-#: pages/images.py:371
+#: app_pages/images.py:371
 msgid "Restore default sleep screen?"
 msgstr ""
 
-#: pages/images.py:373
+#: app_pages/images.py:373
 #, python-brace-format
 msgid ""
 "This will remove the custom sleep screen from **{device}** and restore "
 "the factory default."
 msgstr ""
 
-#: pages/images.py:377
+#: app_pages/images.py:377
 msgid "Restore"
 msgstr ""
 
-#: pages/images.py:386
+#: app_pages/images.py:386
 #, python-brace-format
 msgid "Sleep screen reset to default on {device}"
 msgstr ""
 
-#: pages/images.py:394
+#: app_pages/images.py:394
 msgid "Error resetting sleep screen."
 msgstr ""
 
-#: pages/images.py:415
+#: app_pages/images.py:415
 msgid ""
 "Remove the custom sleep screen from the device and restore the factory "
 "default"
 msgstr ""
 
-#: pages/logs.py:11
+#: app_pages/logs.py:11
 msgid "Session Logs"
 msgstr ""
 
-#: pages/logs.py:14
+#: app_pages/logs.py:14
 msgid "No logs for this session."
 msgstr ""
 
-#: pages/logs.py:22
+#: app_pages/logs.py:22
 msgid "Clear session logs"
 msgstr ""
 
-#: pages/logs.py:25
+#: app_pages/logs.py:25
 msgid "Clear logs stored in the current session"
 msgstr ""
 
-#: pages/logs.py:30
+#: app_pages/logs.py:30
 msgid "Clear logs"
 msgstr ""
 
-#: pages/logs.py:30
+#: app_pages/logs.py:30
 msgid "Clear logs for this session?"
 msgstr ""
 
-#: pages/rmfakecloud.py:38
+#: app_pages/rmfakecloud.py:38
 msgid ""
 "rmfakecloud re-pairing is not enabled for this device. Enable it in the "
 "device settings."
 msgstr ""
 
-#: pages/templates.py:65
+#: app_pages/templates.py:65
 msgid ""
 "The template list for this device has not been imported yet. Turn on the "
 "device and click the button below to start."
 msgstr ""
 
-#: pages/templates.py:81
+#: app_pages/templates.py:81
 msgid "Templates imported successfully"
 msgstr ""
 
-#: pages/templates.py:89
+#: app_pages/templates.py:89
 msgid "Initialize templates from this device"
 msgstr ""
 
-#: pages/templates.py:93
+#: app_pages/templates.py:93
 msgid "Import templates from this device and initialize local metadata"
 msgstr ""
 
-#: pages/templates.py:98 src/template_list_ui.py:377
+#: app_pages/templates.py:98 src/template_list_ui.py:377
 #, python-brace-format
 msgid "Error: {msg}"
 msgstr ""
 
-#: pages/templates.py:105
+#: app_pages/templates.py:105
 msgid ""
 "Browse and manage templates for this device in the **left panel**.  \n"
 "Click a template to open it in the **editor** on the right, where you can"

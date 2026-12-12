@@ -501,7 +501,7 @@ def _apply_detected_metadata(
     add_log(f"Updated detected metadata for '{selected_name}': {', '.join(details)}")
 
     if should_redirect_to_rmfakecloud:
-        st.switch_page("pages/rmfakecloud.py")
+        st.switch_page("app_pages/rmfakecloud.py")
 
 
 def render_device_selector(config: dict, add_log: Callable[[str], None]) -> str | None:

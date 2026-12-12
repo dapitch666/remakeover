@@ -1,8 +1,8 @@
 """Tests for the pure metadata marshaling helpers in src/templates.py.
 
 Each test maps to coercion logic originally in:
-  _meta_to_session  (pages/templates.py) — now a thin wrapper around meta_to_dict
-  _meta_from_session (pages/templates.py) — now a thin wrapper around meta_from_dict
+  _meta_to_session  (app_pages/templates.py) — now a thin wrapper around meta_to_dict
+  _meta_from_session (app_pages/templates.py) — now a thin wrapper around meta_from_dict
 """
 
 from src.templates import meta_from_dict, meta_to_dict
@@ -94,7 +94,7 @@ def test_meta_from_dict_coerces_format_version_int_passthrough():
 
 
 def test_meta_from_dict_invalid_format_version_falls_back_to_1():
-    # pages/templates.py:300: except (TypeError, ValueError): fmt_ver = 1
+    # app_pages/templates.py:300: except (TypeError, ValueError): fmt_ver = 1
     result = meta_from_dict({"tpl_meta_format_version": "not-a-number"})
     assert result["formatVersion"] == 1
 

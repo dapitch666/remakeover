@@ -26,16 +26,16 @@ This installs ruff (linter + formatter), mypy (type checker), pytest-cov (covera
 
 ```bash
 # Lint — report issues
-ruff check src/ pages/ app.py
+ruff check src/ app_pages/ app.py
 
 # Lint — auto-fix everything possible
-ruff check src/ pages/ app.py --fix
+ruff check src/ app_pages/ app.py --fix
 
 # Format — check only (no changes written)
-ruff format src/ pages/ app.py --check
+ruff format src/ app_pages/ app.py --check
 
 # Format — apply
-ruff format src/ pages/ app.py
+ruff format src/ app_pages/ app.py
 
 # Type check
 mypy src/ app.py --ignore-missing-imports
@@ -48,7 +48,7 @@ mypy src/ app.py --ignore-missing-imports
 pytest
 
 # Generate an interactive HTML coverage report
-pytest --cov=src --cov=pages --cov=app --cov-report=html
+pytest --cov=src --cov=app_pages --cov=app --cov-report=html
 open htmlcov/index.html
 ```
 
