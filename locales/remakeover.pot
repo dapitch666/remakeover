@@ -8,29 +8,45 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-09-02 10:55+0200\n"
+"POT-Creation-Date: 2026-12-12 16:18+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Generated-By: Babel 2.18.0\n"
+"Generated-By: Babel 2.19.0\n"
 
-#: app.py:177
+#: app.py:179
 msgid "Sleep Screen"
 msgstr ""
 
-#: app.py:178 app_pages/templates.py:44
+#: app.py:181
+msgid "Manage sleep-screen images"
+msgstr ""
+
+#: app.py:185 app_pages/templates.py:44
 msgid "Templates"
 msgstr ""
 
-#: app.py:190 app_pages/rmfakecloud.py:23
+#: app.py:187
+msgid "Browse, edit and sync templates"
+msgstr ""
+
+#: app.py:202 app_pages/rmfakecloud.py:23
 msgid "rmfakecloud"
 msgstr ""
 
-#: app.py:193
+#: app.py:204
+msgid "Re-pair the device with rmfakecloud"
+msgstr ""
+
+#: app.py:211
 msgid "Logs"
+msgstr ""
+
+#: app.py:213
+msgid "View the logs of this session"
 msgstr ""
 
 #: app_pages/images.py:47 app_pages/images.py:110
@@ -627,11 +643,11 @@ msgstr ""
 msgid "Author"
 msgstr ""
 
-#: src/template_editor_ui.py:338 src/template_list_ui.py:489
+#: src/template_editor_ui.py:338 src/template_list_ui.py:490
 msgid "Orientation"
 msgstr ""
 
-#: src/template_editor_ui.py:346 src/template_list_ui.py:472
+#: src/template_editor_ui.py:346 src/template_list_ui.py:473
 msgid "Categories"
 msgstr ""
 
@@ -643,7 +659,7 @@ msgstr ""
 msgid "Categories are used on the device to filter templates."
 msgstr ""
 
-#: src/template_editor_ui.py:356 src/template_list_ui.py:482
+#: src/template_editor_ui.py:356 src/template_list_ui.py:483
 msgid "Labels"
 msgstr ""
 
@@ -912,46 +928,46 @@ msgstr ""
 msgid "Search"
 msgstr ""
 
-#: src/template_list_ui.py:465
+#: src/template_list_ui.py:466
 msgid "Filter by name…"
 msgstr ""
 
-#: src/template_list_ui.py:476
+#: src/template_list_ui.py:477
 msgid "Filter by category…"
 msgstr ""
 
-#: src/template_list_ui.py:486
+#: src/template_list_ui.py:487
 msgid "Filter by label…"
 msgstr ""
 
-#: src/template_list_ui.py:493
+#: src/template_list_ui.py:494
 msgid "All orientations"
 msgstr ""
 
-#: src/template_list_ui.py:516
+#: src/template_list_ui.py:517
 msgid "No templates yet. Click 'New' or 'Import'."
 msgstr ""
 
-#: src/template_list_ui.py:520
+#: src/template_list_ui.py:521
 msgid "No templates match the filter."
 msgstr ""
 
-#: src/template_list_ui.py:551
+#: src/template_list_ui.py:539
 #, python-brace-format
 msgid "{n} template"
 msgid_plural "{n} templates"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/template_list_ui.py:555
+#: src/template_list_ui.py:543
 msgid "Showing"
 msgstr ""
 
-#: src/template_list_ui.py:558 src/template_list_ui.py:567
+#: src/template_list_ui.py:546 src/template_list_ui.py:555
 msgid "per page"
 msgstr ""
 
-#: src/template_list_ui.py:561
+#: src/template_list_ui.py:549
 msgid "All"
 msgstr ""
 

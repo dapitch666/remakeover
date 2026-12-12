@@ -112,7 +112,7 @@ st.divider()
 
 # ── Main split layout: list (left) | editor (right) ──────────────────────────
 
-list_col, editor_col = st.columns([1, 3], gap="large")
+list_col, editor_col = st.columns([1, 3], gap="large", divider=True)
 
 with list_col:
 

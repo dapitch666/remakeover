@@ -174,8 +174,18 @@ def main():
 
     # ── Navigation ────────────────────────────────────────────────────────
     pages = [
-        st.Page("app_pages/images.py", title=_("Sleep Screen"), icon=":material/image:"),
-        st.Page("app_pages/templates.py", title=_("Templates"), icon=":material/description:"),
+        st.Page(
+            "app_pages/images.py",
+            title=_("Sleep Screen"),
+            icon=":material/image:",
+            help=_("Manage sleep-screen images"),
+        ),
+        st.Page(
+            "app_pages/templates.py",
+            title=_("Templates"),
+            icon=":material/description:",
+            help=_("Browse, edit and sync templates"),
+        ),
     ]
 
     # Gate on *any* device having rmfakecloud enabled, not the currently selected
@@ -187,10 +197,22 @@ def main():
     # point in practice). A config-derived check has no per-run staleness.
     if any(d.get("rmfakecloud_enabled") for d in config.get("devices", {}).values()):
         pages.append(
-            st.Page("app_pages/rmfakecloud.py", title=_("rmfakecloud"), icon=":material/cloud:")
+            st.Page(
+                "app_pages/rmfakecloud.py",
+                title=_("rmfakecloud"),
+                icon=":material/cloud:",
+                help=_("Re-pair the device with rmfakecloud"),
+            )
         )
 
-    pages.append(st.Page("app_pages/logs.py", title=_("Logs"), icon=":material/list:"))
+    pages.append(
+        st.Page(
+            "app_pages/logs.py",
+            title=_("Logs"),
+            icon=":material/list:",
+            help=_("View the logs of this session"),
+        )
+    )
 
     pg = st.navigation(pages)
 
