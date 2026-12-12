@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version:  reMakeover\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-12 16:08+0100\n"
+"POT-Creation-Date: 2026-12-12 16:18+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: fr\n"
@@ -555,29 +555,29 @@ msgstr "Mise à jour détectée pour '{name}' : {details}"
 msgid "Device"
 msgstr "Appareil"
 
-#: src/config_ui.py:552
+#: src/config_ui.py:551
 msgid "─ New device ─"
 msgstr "─ Nouvel appareil ─"
 
-#: src/config_ui.py:570
+#: src/config_ui.py:569
 msgid "Device configuration"
 msgstr "Configuration de l'appareil"
 
-#: src/config_ui.py:616
+#: src/config_ui.py:615
 msgid "SSH connection OK"
 msgstr "Connexion SSH OK"
 
-#: src/config_ui.py:636
+#: src/config_ui.py:635
 #, python-brace-format
 msgid "Connection status unknown (last checked {n} min ago)"
 msgstr "Statut de la connexion inconnu (dernière vérification il y a {n} min)"
 
-#: src/config_ui.py:640
+#: src/config_ui.py:639
 #, python-brace-format
 msgid "SSH connection failed: {err}"
 msgstr "Connexion SSH impossible : {err}"
 
-#: src/config_ui.py:645
+#: src/config_ui.py:644
 msgid "Test SSH connection"
 msgstr "Tester la connexion SSH"
 

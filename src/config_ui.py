@@ -547,7 +547,6 @@ def render_device_selector(config: dict, add_log: Callable[[str], None]) -> str 
                     _("Device"),
                     device_names_with_new,
                     key="device",
-                    icon=":material/tablet:",
                     on_change=_on_device_change,
                     format_func=lambda x: _("─ New device ─") if x == _NEW_DEVICE else x,
                 )

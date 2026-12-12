@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-12 16:08+0100\n"
+"POT-Creation-Date: 2026-12-12 16:18+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -499,29 +499,29 @@ msgstr ""
 msgid "Device"
 msgstr ""
 
-#: src/config_ui.py:552
+#: src/config_ui.py:551
 msgid "─ New device ─"
 msgstr ""
 
-#: src/config_ui.py:570
+#: src/config_ui.py:569
 msgid "Device configuration"
 msgstr ""
 
-#: src/config_ui.py:616
+#: src/config_ui.py:615
 msgid "SSH connection OK"
 msgstr ""
 
-#: src/config_ui.py:636
+#: src/config_ui.py:635
 #, python-brace-format
 msgid "Connection status unknown (last checked {n} min ago)"
 msgstr ""
 
-#: src/config_ui.py:640
+#: src/config_ui.py:639
 #, python-brace-format
 msgid "SSH connection failed: {err}"
 msgstr ""
 
-#: src/config_ui.py:645
+#: src/config_ui.py:644
 msgid "Test SSH connection"
 msgstr ""
 
