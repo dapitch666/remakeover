@@ -8,10 +8,12 @@ Covers: empty warning, image grid, rename mode, delete flow, import from device,
 import json
 import os
 from contextlib import ExitStack
+from pathlib import Path
 from unittest.mock import patch
 
 from streamlit.testing.v1 import AppTest
 
+from src.images import get_device_images_dir
 from tests.pages.helpers import (
     APP_PY,
     PNG_BYTES,
@@ -679,32 +681,22 @@ class TestUploadConfirmation:
 
 
 class TestInlineRename:
-    def test_rename_form_submit_calls_rename_device_image(self, tmp_path):
-        """Submitting the rename form with a new, non-conflicting name renames the image."""
+    def test_rename_form_submit_renames_file_on_disk(self, tmp_path):
+        """Submitting the rename form with a new name moves the image file."""
         cfg_path = with_device(tmp_path, "D1")
-        env = make_env(tmp_path, cfg_path)
-        renamed: list = []
-        with (
-            patch.dict(os.environ, env),
-            patch("src.images.list_device_images", return_value=["pic.png"]),
-            patch("src.images.load_device_image", return_value=PNG_BYTES),
-            patch(
-                "src.images.rename_device_image",
-                side_effect=lambda _n, old, new: renamed.append((old, new)),
-            ),
-        ):
+        with patch.dict(os.environ, make_env(tmp_path, cfg_path)):
+            images_dir = Path(get_device_images_dir("D1"))
+            (images_dir / "pic.png").write_bytes(PNG_BYTES)
             at = AppTest.from_file(APP_PY)
             at.run()
             at.session_state["img_device"] = "D1"
             at.session_state["img_renaming"] = "pic.png"
             at.switch_page("app_pages/images.py").run()
-            # Queue a new name in the text input, then submit the form
-            at.text_input[0].set_value("new_pic")
-            submit = next((b for b in at.button if ":material/check:" in b.label), None)
-            assert submit is not None, "Form submit button not found"
-            submit.click().run()
+            at.text_input(key="rename_input_pic.png").set_value("new_pic")
+            next(b for b in at.button if ":material/check:" in b.label).click().run()
         assert not at.exception
-        assert ("pic.png", "new_pic.png") in renamed
+        assert (images_dir / "new_pic.png").read_bytes() == PNG_BYTES
+        assert not (images_dir / "pic.png").exists()
 
     def test_rename_form_submit_same_name_does_nothing(self, tmp_path):
         """Submitting the rename form with the same name skips the rename call."""

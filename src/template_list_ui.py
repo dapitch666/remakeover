@@ -525,19 +525,6 @@ def render_left_panel(
 
     st.html("""
     <style>
-    .st-key-tpl_page_size div[data-baseweb="select"] > div:first-child {
-        border: none !important;
-        background-color: transparent !important;
-        box-shadow: none !important;
-        padding-left: 2px !important;
-        padding-right: 2px !important;
-        min-height: 1.6rem !important;
-    }
-    
-    .st-key-tpl_page_size div[data-baseweb="select"] * {
-        font-size: 1rem !important;
-    }
-    
     /* Tighten vertical gap between count and showing-row only */
     .st-key-tpl-count-row {
         gap: 0 !important;
