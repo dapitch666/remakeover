@@ -1,4 +1,4 @@
-mypy==2.4.1
+mypy==2.5.0
 pytest-cov==7.1.0
 ruff==0.17.7
 types-paramiko==5.1.0.20261125
