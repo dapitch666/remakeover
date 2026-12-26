@@ -1,4 +1,4 @@
-streamlit==1.68.0
+streamlit==1.69.0
 paramiko==5.1.0
 pillow==13.0.0
 zstandard==0.26.0
