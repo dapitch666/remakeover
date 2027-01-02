@@ -3,4 +3,4 @@ pytest-cov==7.1.0
 ruff==0.17.8
 types-paramiko==5.1.0.20261226
 pre-commit==4.7.0
-vulture==2.17
+vulture==2.18
